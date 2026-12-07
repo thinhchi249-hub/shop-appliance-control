@@ -1,0 +1,3 @@
+interface:
+  display_name: "店内家电控制"
+  short_description: "局域网直连控制店内电视并通过网关操作已接入的冰箱与空调"

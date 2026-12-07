@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#141821">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="店内遥控器">
+  <link rel="apple-touch-icon" href="/icon-180.png">
+  <link rel="icon" href="/icon-192.png">
+  <title>店内电视遥控器</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main class="remote" aria-label="店内电视遥控器">
+    <header>
+      <div>
+        <h1>店内电视</h1>
+        <div class="device">REDMI A75 · 2025</div>
+      </div>
+      <span id="connection" class="connection" data-state="pending">连接中</span>
+    </header>
+    <div class="device-select" id="device-picker" hidden>
+      <label for="device-target">控制设备</label>
+      <select id="device-target"></select>
+    </div>
+    <div class="top-keys">
+      <button class="power" data-key="power" aria-label="电源切换，待机或唤醒">
+        <span aria-hidden="true">⏻</span><small>电源</small>
+      </button>
+      <button class="function" data-key="mute"><span aria-hidden="true">◖×</span><small>静音</small></button>
+      <button class="function" id="open-cast"><span class="screen-icon" aria-hidden="true">▱</span><small>手机投屏</small></button>
+    </div>
+    <section class="d-pad" aria-label="方向键">
+      <button class="up" data-key="up" aria-label="上">⌃</button>
+      <button class="left" data-key="left" aria-label="左">‹</button>
+      <button class="confirm" data-key="ok">OK</button>
+      <button class="right" data-key="right" aria-label="右">›</button>
+      <button class="down" data-key="down" aria-label="下">⌄</button>
+    </section>
+    <div class="navigation">
+      <button data-key="back"><span aria-hidden="true">↩</span> 返回</button>
+      <button data-key="home"><span aria-hidden="true">⌂</span> 主页</button>
+    </div>
+    <div class="rockers">
+      <section aria-label="频道">
+        <button data-key="channelUp" aria-label="下一频道">＋</button>
+        <span>频道</span>
+        <button data-key="channelDown" aria-label="上一频道">−</button>
+      </section>
+      <section aria-label="音量">
+        <button data-key="volumeUp" aria-label="音量加">＋</button>
+        <span>音量</span>
+        <button data-key="volumeDown" aria-label="音量减">−</button>
+      </section>
+    </div>
+    <p id="feedback" role="status" aria-live="polite"></p>
+    <form id="pair-form" hidden>
+      <label for="pair-key">遥控器访问密钥</label>
+      <input id="pair-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+      <button type="submit">连接</button>
+    </form>
+    <button type="button" id="mobile-install" hidden>添加到手机主屏幕</button>
+  </main>
+
+  <dialog id="install-dialog" aria-labelledby="install-title">
+    <div class="dialog-heading">
+      <h2 id="install-title">添加到主屏幕</h2>
+      <form method="dialog"><button class="close" value="close" aria-label="关闭">×</button></form>
+    </div>
+    <p id="install-instructions"></p>
+  </dialog>
+  <dialog id="cast-dialog" aria-labelledby="cast-title">
+    <div class="dialog-heading">
+      <h2 id="cast-title">手机投屏</h2>
+      <form method="dialog"><button class="close" value="close" aria-label="关闭">×</button></form>
+    </div>
+    <button class="primary" data-key="cast">打开电视的无线投屏</button>
+    <p id="receiver-feedback" role="status"></p>
+    <details open>
+      <summary>镜像整个手机</summary>
+      <p>手机连同一个 Wi-Fi，打开手机控制中心。iPhone 选「屏幕镜像」，支持 Miracast 的安卓手机选「无线投屏」，再选择与当前电视接收页面对应的投屏设备。</p>
+    </details>
+    <details>
+      <summary>只投手机里的视频</summary>
+      <label class="pick">选择本地视频 <input id="video-file" type="file" accept="video/*"></label>
+      <video id="video" controls playsinline hidden></video>
+      <button class="primary" id="video-cast" hidden>选择电视</button>
+      <p id="cast-feedback" role="status">视频临时保存在运行遥控器的 Mac 上，两小时后清除。若浏览器没有视频投屏入口，请用手机系统镜像。</p>
+    </details>
+  </dialog>
+</body>
+</html>
